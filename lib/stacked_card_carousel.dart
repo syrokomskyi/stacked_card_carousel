@@ -2,8 +2,8 @@ library stacked_card_carousel;
 
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget for creating a vertical carousel with stacked cards.
 ///

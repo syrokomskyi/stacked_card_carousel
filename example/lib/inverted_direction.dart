@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stacked_card_carousel/stacked_card_carousel.dart';
 
 void main() => runApp(MyApp());
