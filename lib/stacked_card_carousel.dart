@@ -97,7 +97,7 @@ class _StackedCardCarouselState extends State<StackedCardCarousel> {
   Widget _stackedCards(BuildContext context) {
     double textScaleFactor = 1.0;
     if (widget._applyTextScaleFactor) {
-      final double mediaQueryFactor = MediaQuery.of(context).textScaleFactor;
+      final double mediaQueryFactor = MediaQuery.of(context).textScaler.scale(1.0);
       if (mediaQueryFactor > 1.0) {
         textScaleFactor = mediaQueryFactor;
       }
@@ -145,7 +145,6 @@ class _StackedCardCarouselState extends State<StackedCardCarousel> {
               ),
             );
           case StackedCardCarouselType.cardsStack:
-          default:
             double scale = 1.0;
             if (item.key - _pageValue < 0) {
               final double factor = 1 + (item.key - _pageValue);
