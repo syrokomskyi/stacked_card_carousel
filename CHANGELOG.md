@@ -1,4 +1,5 @@
 ## [0.0.4] - 07.12.2022
+- Deleted the vacuous `Object() isNotNull` placeholder test that asserted nothing about the package.
 
 * Update project and release nullsafety version
 
