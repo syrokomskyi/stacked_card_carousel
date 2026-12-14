@@ -17,3 +17,7 @@
 ## [0.0.1] - 07.08.2020
 
 * Initial release
+
+## Unreleased
+
+- Sorted dependencies, migrated to textScaler and removed an unreachable switch default.
