@@ -45,7 +45,7 @@ class StackedCardCarousel extends StatefulWidget {
         _initialOffset = initialOffset,
         _spaceBetweenItems = spaceBetweenItems,
         _applyTextScaleFactor = applyTextScaleFactor,
-        _pageController = pageController ?? _defaultPageController,
+        _pageController = pageController,
         _onPageChanged = onPageChanged,
         _inverse = inverse;
 
@@ -54,7 +54,7 @@ class StackedCardCarousel extends StatefulWidget {
   final double _initialOffset;
   final double _spaceBetweenItems;
   final bool _applyTextScaleFactor;
-  final PageController _pageController;
+  final PageController? _pageController;
   final OnPageChanged? _onPageChanged;
   final bool _inverse;
 
@@ -63,26 +63,67 @@ class StackedCardCarousel extends StatefulWidget {
 }
 
 class _StackedCardCarouselState extends State<StackedCardCarousel> {
+  late PageController _controller;
+  PageController? _ownedController;
   double _pageValue = 0.0;
 
   int get _signInverse => widget._inverse ? -1 : 1;
 
   @override
-  Widget build(BuildContext context) {
-    widget._pageController.addListener(() {
-      if (mounted) {
-        setState(() {
-          _pageValue = widget._pageController.page!;
-        });
-      }
-    });
+  void initState() {
+    super.initState();
+    _attachController(widget._pageController);
+  }
 
+  @override
+  void didUpdateWidget(covariant StackedCardCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget._pageController != widget._pageController) {
+      _detachController();
+      _attachController(widget._pageController);
+    }
+  }
+
+  @override
+  void dispose() {
+    _detachController();
+    _ownedController?.dispose();
+    super.dispose();
+  }
+
+  void _attachController(PageController? controller) {
+    if (controller == null) {
+      _ownedController ??= PageController();
+      _controller = _ownedController!;
+    } else {
+      _controller = controller;
+    }
+    _controller.addListener(_handlePageChanged);
+  }
+
+  void _detachController() {
+    _controller.removeListener(_handlePageChanged);
+  }
+
+  void _handlePageChanged() {
+    if (!mounted) {
+      return;
+    }
+
+    final double? page = _controller.hasClients ? _controller.page : null;
+    setState(() {
+      _pageValue = page ?? 0.0;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return ClickThroughStack(
       children: <Widget>[
         _stackedCards(context),
         PageView.builder(
           scrollDirection: Axis.vertical,
-          controller: widget._pageController,
+          controller: _controller,
           itemCount: widget._items.length,
           onPageChanged: widget._onPageChanged,
           itemBuilder: (BuildContext context, int index) {
@@ -230,8 +271,6 @@ class ClickThroughRenderStack extends RenderStack {
     return stackHit;
   }
 }
-
-final PageController _defaultPageController = PageController();
 
 enum StackedCardCarouselType {
   cardsStack,

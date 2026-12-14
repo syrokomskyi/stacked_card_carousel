@@ -21,4 +21,5 @@
 
 ## Unreleased
 
+- Fixed the carousel page-controller lifecycle: listeners no longer accumulate across rebuilds, and default controllers are per instance and disposed with the widget.
 - Sorted dependencies, migrated to textScaler and removed an unreachable switch default.
