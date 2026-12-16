@@ -1,25 +1,51 @@
-## [0.0.4] - 07.12.2022
-- Deleted the vacuous `Object() isNotNull` placeholder test that asserted nothing about the package.
+# Changelog
 
-* Update project and release nullsafety version
-
-## [0.0.3-nullsafety] - 28.02.2021
-
-* Migrate to null safety
-
-## [0.0.2+1] - 07.08.2020
-
-* Minor fixes to docs
-
-## [0.0.2] - 07.08.2020
-
-* Minor fixes to docs and format
-
-## [0.0.1] - 07.08.2020
-
-* Initial release
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
 
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Mechanically advanced the example artifact to 2.0.0 as part of the same fleet-wide reset.
+- Migrated to `textScaler`, sorted dependencies, and removed an unreachable switch default.
+
+### Fixed
+
 - Fixed the carousel page-controller lifecycle: listeners no longer accumulate across rebuilds, and default controllers are per instance and disposed with the widget.
-- Sorted dependencies, migrated to textScaler and removed an unreachable switch default.
+
+## 0.0.4
+
+### Changed
+
+- Updated the project and released the null-safety version.
+
+### CI/Infra
+
+- Deleted the vacuous placeholder test.
+
+## 0.0.3-nullsafety
+
+### Changed
+
+- Migrated to null safety.
+
+## 0.0.2+1
+
+### Docs
+
+- Minor documentation fixes.
+
+## 0.0.2
+
+### Docs
+
+- Minor documentation and formatting fixes.
+
+## 0.0.1
+
+### Added
+
+- Initial release.
