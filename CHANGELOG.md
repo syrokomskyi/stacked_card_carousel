@@ -6,6 +6,10 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## 1.0.0
 
+### Added
+
+- Added the standard web scaffold to the example so the demo can be run and compile-verified in browsers.
+
 ### Changed
 
 - Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
