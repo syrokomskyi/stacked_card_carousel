@@ -8,9 +8,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Stacked card carousel',
-      theme: ThemeData(
-        primarySwatch: Colors.deepPurple,
-      ),
+      theme: ThemeData(primarySwatch: Colors.deepPurple),
       home: MyHomePage(title: 'Stacked card carousel'),
     );
   }
@@ -50,22 +48,14 @@ class MyHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
-      ),
-      body: StackedCardCarousel(
-        items: fancyCards,
-      ),
+      appBar: AppBar(title: Text(title)),
+      body: StackedCardCarousel(items: fancyCards),
     );
   }
 }
 
 class FancyCard extends StatelessWidget {
-  const FancyCard({
-    super.key,
-    required this.image,
-    required this.title,
-  });
+  const FancyCard({super.key, required this.image, required this.title});
 
   final Image image;
   final String title;
@@ -78,15 +68,8 @@ class FancyCard extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: <Widget>[
-            Container(
-              width: 250,
-              height: 250,
-              child: image,
-            ),
-            Text(
-              title,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
+            Container(width: 250, height: 250, child: image),
+            Text(title, style: Theme.of(context).textTheme.headlineSmall),
             OutlinedButton(
               child: const Text("Learn more"),
               onPressed: () => print("Button was tapped"),
