@@ -32,22 +32,15 @@ import 'package:material_ui/material_ui.dart';
 class StackedCardCarousel extends StatefulWidget {
   StackedCardCarousel({
     required List<Widget> items,
-    StackedCardCarouselType type = StackedCardCarouselType.cardsStack,
-    double initialOffset = 40.0,
-    double spaceBetweenItems = 400,
-    bool applyTextScaleFactor = true,
-    PageController? pageController,
-    OnPageChanged? onPageChanged,
-    bool inverse = false,
-  })  : assert(items.isNotEmpty),
-        _items = items,
-        _type = type,
-        _initialOffset = initialOffset,
-        _spaceBetweenItems = spaceBetweenItems,
-        _applyTextScaleFactor = applyTextScaleFactor,
-        _pageController = pageController,
-        _onPageChanged = onPageChanged,
-        _inverse = inverse;
+    this._type = StackedCardCarouselType.cardsStack,
+    this._initialOffset = 40.0,
+    this._spaceBetweenItems = 400,
+    this._applyTextScaleFactor = true,
+    this._pageController,
+    this._onPageChanged,
+    this._inverse = false,
+  }) : assert(items.isNotEmpty),
+       _items = items;
 
   final List<Widget> _items;
   final StackedCardCarouselType _type;
@@ -138,8 +131,8 @@ class _StackedCardCarouselState extends State<StackedCardCarousel> {
   Widget _stackedCards(BuildContext context) {
     double textScaleFactor = 1.0;
     if (widget._applyTextScaleFactor) {
-      final double mediaQueryFactor =
-          MediaQuery.of(context).textScaler.scale(1.0);
+      final double mediaQueryFactor = MediaQuery.of(context).textScaler
+          .scale(1.0);
       if (mediaQueryFactor > 1.0) {
         textScaleFactor = mediaQueryFactor;
       }
@@ -147,73 +140,69 @@ class _StackedCardCarouselState extends State<StackedCardCarousel> {
 
     final double screenHeight = MediaQuery.of(context).size.height;
 
-    final List<Widget> _positionedCards = widget._items.asMap().entries.map(
-      (MapEntry<int, Widget> item) {
-        double position = -widget._initialOffset * _signInverse;
-        if (widget._inverse) {
-          position -= screenHeight - widget._spaceBetweenItems;
-        }
-        if (_pageValue < item.key) {
-          position += (_pageValue - item.key) *
-              widget._spaceBetweenItems *
-              textScaleFactor *
-              _signInverse;
-        }
+    final List<Widget> _positionedCards = widget._items.asMap().entries.map((
+      MapEntry<int, Widget> item,
+    ) {
+      double position = -widget._initialOffset * _signInverse;
+      if (widget._inverse) {
+        position -= screenHeight - widget._spaceBetweenItems;
+      }
+      if (_pageValue < item.key) {
+        position +=
+            (_pageValue - item.key) *
+            widget._spaceBetweenItems *
+            textScaleFactor *
+            _signInverse;
+      }
 
-        switch (widget._type) {
-          case StackedCardCarouselType.fadeOutStack:
-            double opacity = 1.0;
-            double scale = 1.0;
-            if (item.key - _pageValue < 0) {
-              final double factor = 1 + (item.key - _pageValue);
-              opacity = factor < 0.0 ? 0.0 : pow(factor, 1.5).toDouble();
-              scale = factor < 0.0 ? 0.0 : pow(factor, 0.1).toDouble();
-            }
-            return Positioned.fill(
-              top: -position,
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Wrap(
-                  children: <Widget>[
-                    Transform.scale(
-                      scale: scale,
-                      child: Opacity(
-                        opacity: opacity,
-                        child: item.value,
-                      ),
-                    ),
-                  ],
-                ),
+      switch (widget._type) {
+        case StackedCardCarouselType.fadeOutStack:
+          double opacity = 1.0;
+          double scale = 1.0;
+          if (item.key - _pageValue < 0) {
+            final double factor = 1 + (item.key - _pageValue);
+            opacity = factor < 0.0 ? 0.0 : pow(factor, 1.5).toDouble();
+            scale = factor < 0.0 ? 0.0 : pow(factor, 0.1).toDouble();
+          }
+          return Positioned.fill(
+            top: -position,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Wrap(
+                children: <Widget>[
+                  Transform.scale(
+                    scale: scale,
+                    child: Opacity(opacity: opacity, child: item.value),
+                  ),
+                ],
               ),
-            );
-          case StackedCardCarouselType.cardsStack:
-            double scale = 1.0;
-            if (item.key - _pageValue < 0) {
-              final double factor = 1 + (item.key - _pageValue);
-              scale = 0.95 + (factor * 0.1 / 2);
-            }
-            return Positioned.fill(
-              top: -position + (20.0 * item.key) * _signInverse,
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Wrap(
-                  children: <Widget>[
-                    Transform.scale(
-                      scale: scale,
-                      child: item.value,
-                    ),
-                  ],
-                ),
+            ),
+          );
+        case StackedCardCarouselType.cardsStack:
+          double scale = 1.0;
+          if (item.key - _pageValue < 0) {
+            final double factor = 1 + (item.key - _pageValue);
+            scale = 0.95 + (factor * 0.1 / 2);
+          }
+          return Positioned.fill(
+            top: -position + (20.0 * item.key) * _signInverse,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Wrap(
+                children: <Widget>[
+                  Transform.scale(scale: scale, child: item.value),
+                ],
               ),
-            );
-        }
-      },
-    ).toList();
+            ),
+          );
+      }
+    }).toList();
 
     return Stack(
-        alignment: Alignment.center,
-        fit: StackFit.passthrough,
-        children: _positionedCards);
+      alignment: Alignment.center,
+      fit: StackFit.passthrough,
+      children: _positionedCards,
+    );
   }
 }
 
@@ -221,7 +210,7 @@ class _StackedCardCarouselState extends State<StackedCardCarousel> {
 /// https://stackoverflow.com/questions/57466767/how-to-make-a-gesturedetector-capture-taps-inside-a-stack
 class ClickThroughStack extends Stack {
   const ClickThroughStack({required List<Widget> children})
-      : super(children: children);
+    : super(children: children);
 
   @override
   ClickThroughRenderStack createRenderObject(BuildContext context) {
@@ -238,11 +227,7 @@ class ClickThroughRenderStack extends RenderStack {
     required AlignmentGeometry alignment,
     TextDirection? textDirection,
     required StackFit fit,
-  }) : super(
-          alignment: alignment,
-          textDirection: textDirection,
-          fit: fit,
-        );
+  }) : super(alignment: alignment, textDirection: textDirection, fit: fit);
 
   @override
   bool hitTestChildren(BoxHitTestResult result, {Offset? position}) {
@@ -272,9 +257,6 @@ class ClickThroughRenderStack extends RenderStack {
   }
 }
 
-enum StackedCardCarouselType {
-  cardsStack,
-  fadeOutStack,
-}
+enum StackedCardCarouselType { cardsStack, fadeOutStack }
 
 typedef OnPageChanged = void Function(int pageIndex);

@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.13.0 <4.0.0` for the current runtime dependency line.
+- Updated runtime dependency constraints to the maximum resolvable line: `material_ui` `^1.14.0`.
+- Adopted private named initializing formals and removed a deprecated lint-rule entry while preserving the public constructor API.
+
 ## 1.0.0
 
 ### Added
