@@ -1,5 +1,7 @@
 # stacked_card_carousel
 
+> **Portfolio status:** this checkout is the `syrokomskyi` fork of upstream [`grihlo/stacked_card_carousel`](https://github.com/grihlo/stacked_card_carousel). It is an upstream-contribution and evaluation workspace, not a controlled Warpgogol package and not an independent pub.dev release. Upstream PR [#5](https://github.com/grihlo/stacked_card_carousel/pull/5) remains the externally visible contribution decision point; continuing as upstream-first, updating that PR, or creating an owned hard fork requires an explicit portfolio decision.
+
 A widget for creating a vertical carousel with stacked cards.
 
 <p align="center">
